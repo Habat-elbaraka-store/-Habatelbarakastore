@@ -811,40 +811,39 @@
                     document.getElementById('transferRefInput').focus();
                     return;
                 }
+                   var paymentText = state.paymentMethod === 'etisalat_cash'
+  ? 'المحفظة الإلكترونية (اتصالات كاش)'
+  : 'الدفع كاش عند الاستلام من المحل';
 
-                var paymentText = state.paymentMethod === 'etisalat_cash'
-                    ? 'المحفظة الإلكترونية (اتصالات كاش)'
-                    : 'الدفع كاش عند الاستلام من المحل';
+var phone = (typeof STORE_WHATSAPP_NUMBER !== 'undefined' && STORE_WHATSAPP_NUMBER)
+  ? String(STORE_WHATSAPP_NUMBER).replace(/\D/g, '')
+  : '201202267647';
 
-                var msg = 'طلب جديد من عطارة حبة البركة\n';
-                msg += '-------------------------\n';
-                msg += 'الاسم: ' + name + '\n';
-                msg += 'الاستلام: من المحل (الرقاقنة، جرجا، سوهاج)\n';
-                msg += 'طريقة الدفع: ' + paymentText + '\n';
-                if (state.paymentMethod === 'etisalat_cash') {
-                    msg += 'رقم التحويل / العملية: ' + transferRef + '\n';
-                }
-                if (notes) {
-                    msg += 'ملاحظات: ' + notes + '\n';
-                }
-                msg += '-------------------------\n';
-                msg += 'الأصناف المطلوبة:\n';
+var msg = 'طلب جديد من عطارة حبة البركة\n';
+msg += '--------------------\n';
+msg += 'الاسم: ' + (name || '') + '\n';
+msg += 'الاستلام: من المحل (الرقاقنة، جرجا، سوهاج)\n';
+msg += 'طريقة الدفع: ' + paymentText + '\n';
+if (state.paymentMethod === 'etisalat_cash') {
+  msg += 'رقم التحويل / العملية: ' + (transferRef || '') + '\n';
+}
+if (notes) {
+  msg += 'ملاحظات: ' + notes + '\n';
+}
+msg += '--------------------\n';
+msg += 'الأصناف المطلوبة:\n';
+for (var i = 0; i < state.cart.length; i++) {
+  var item = state.cart[i];
+  msg += (i + 1) + '. ' + item.name + ' (' + item.qty + ')\n';
+}
+msg += '--------------------\n';
+msg += 'الإجمالي الكلي: ' + formatPrice(getCartTotal()) + '\n';
+msg += 'تحويل اتصالات كاش: 01104806521';
 
-                for (var i = 0; i < state.cart.length; i++) {
-                    var item = state.cart[i];
-                    msg += (i + 1) + '. ' + item.name + ' (' + item.label + ') × ' + item.quantity + ' = ' + formatPrice(item.unitPrice * item.quantity) + ' جنيه\n';
-                }
-
-                msg += '-------------------------\n';
-                msg += 'الإجمالي الكلي: ' + formatPrice(getCartTotal()) + ' جvar url = 'https://wa.me/' + STORE_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-                window.open(url, '_blank');
-            var url = '[https://wa.me/](https://wa.me/)' + STORE_WHATSAPP_NUMBER...  
-
-            // Boot Application
-            renderCategories();
-            renderProducts();
-            updateCartUI();
-        })();
-    </script>
+var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+window.open(url, '_blank', 'noopener,noreferrer');
+</script>
 </body>
 </html>
+
+      
